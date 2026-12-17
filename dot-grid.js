@@ -1,26 +1,25 @@
-// Landing page hero background: a grid of tiny sage-green dots on a canvas.
+// Landing page background: a grid of tiny slate-grey dots on a fixed, full-viewport canvas behind the whole page.
 // Idle: a slow, gentle wave. Cursor: nearby dots grow and brighten, then ease back.
 // Click/tap: a soft ripple spreads out. Plain JS, no library.
 (() => {
-  const hero = document.querySelector(".hero");
-  const canvas = document.getElementById("hero-bg");
-  if (!hero || !canvas || !canvas.getContext) return;
+  const canvas = document.getElementById("dot-grid");
+  if (!canvas || !canvas.getContext) return;
   const ctx = canvas.getContext("2d");
 
-  // Layout safety net: the canvas must never take part in page layout, whatever the stylesheet says
-  // (an old cached styles.css would otherwise let the canvas grow the hero and resize forever).
-  canvas.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;";
-  if (getComputedStyle(hero).position === "static") hero.style.position = "relative";
-  const content = hero.querySelector(".wrap");
-  if (content) { content.style.position = "relative"; content.style.zIndex = "1"; }
+  // Layout safety net: the canvas is fixed to the viewport and never takes part in page layout, whatever
+  // the stylesheet says (an old cached styles.css must not be able to break the page). It sits behind
+  // everything, so <body> must not paint its own background over it (<html> paints the page colour).
+  canvas.style.position = "fixed"; canvas.style.left = "0"; canvas.style.top = "0";
+  canvas.style.zIndex = "-1"; canvas.style.pointerEvents = "none";
+  document.body.style.background = "transparent";
 
   const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const GREEN = "95, 125, 87"; // the safari sage green (#5f7d57)
+  const DOT = "58, 68, 85"; // the landing page's slate (#3a4455)
 
   // Tunables
   const BASE_R = 1.15;        // resting dot radius (px)
   const GROW_R = 3.4;         // extra radius at full influence
-  const BASE_A = 0.2;         // resting opacity
+  const BASE_A = 0.16;        // resting opacity
   const WAVE_A = 0.1;         // extra opacity at a wave crest
   const GLOW_A = 0.5;         // extra opacity at full influence
   const CURSOR_RADIUS = 150;  // how far the cursor's glow reaches
@@ -33,13 +32,13 @@
   let cols = 0, rows = 0, levels = new Float32Array(0);
   const pointer = { x: 0, y: 0, active: false };
   let ripples = [];
-  let raf = 0, running = false, inView = true;
+  let raf = 0, running = false;
 
   function resize() {
-    const rect = hero.getBoundingClientRect();
-    w = Math.max(1, Math.round(rect.width));
-    h = Math.max(1, Math.round(rect.height));
+    w = Math.max(1, document.documentElement.clientWidth || window.innerWidth);
+    h = Math.max(1, window.innerHeight);
     dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.style.width = w + "px"; canvas.style.height = h + "px";
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -50,10 +49,9 @@
     draw(performance.now(), reduceQuery.matches);
   }
 
-  function toLocal(e) {
-    const r = canvas.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
-  }
+  // The canvas fills the viewport, so pointer client coordinates are canvas coordinates:
+  // glow and ripples stay under the cursor however far the page is scrolled.
+  function toLocal(e) { return { x: e.clientX, y: e.clientY }; }
 
   function onMove(e) {
     const p = toLocal(e);
@@ -117,12 +115,12 @@
         const a = Math.min(0.85, BASE_A + wave * WAVE_A + lvl * GLOW_A);
 
         if (lvl > 0.12) { // a soft halo behind brighter dots
-          ctx.fillStyle = `rgba(${GREEN}, ${(lvl * 0.16).toFixed(3)})`;
+          ctx.fillStyle = `rgba(${DOT}, ${(lvl * 0.16).toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(x, y, r + 4 + lvl * 4, 0, 6.2832);
           ctx.fill();
         }
-        ctx.fillStyle = `rgba(${GREEN}, ${a.toFixed(3)})`;
+        ctx.fillStyle = `rgba(${DOT}, ${a.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(x, y, r, 0, 6.2832);
         ctx.fill();
@@ -138,7 +136,7 @@
     raf = requestAnimationFrame(frame);
   }
   function start() {
-    if (reduceQuery.matches || document.hidden || !inView || running) return;
+    if (reduceQuery.matches || document.hidden || running) return;
     running = true;
     raf = requestAnimationFrame(frame);
   }
@@ -168,15 +166,7 @@
   document.addEventListener("visibilitychange", () => (document.hidden ? stop() : applyMotionPreference()));
   if (reduceQuery.addEventListener) reduceQuery.addEventListener("change", applyMotionPreference);
 
-  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(hero);
-  else window.addEventListener("resize", resize);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((entries) => {
-      inView = entries[0].isIntersecting;
-      if (inView) applyMotionPreference(); else stop();
-    }).observe(hero);
-  }
-
+  window.addEventListener("resize", resize);
   resize();
   applyMotionPreference();
 })();

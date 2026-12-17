@@ -21,7 +21,7 @@ html { scroll-behavior: smooth; background: var(--bg); }
 body {
   margin: 0; min-height: 100vh;
   font-family: var(--font);
-  color: var(--ink); background: var(--bg);
+  color: var(--ink); /* no body background: <html> paints it, so the dot grid (z-index -1) shows through */
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
@@ -52,14 +52,7 @@ h1 em { font-style: normal; color: var(--link); }
 .btn-sun:active { box-shadow: inset 4px 4px 9px #262d3a, inset -4px -4px 9px #4e596e; }
 
 /* ---------- hero ---------- */
-.hero { padding: 88px 0 56px; position: relative; }
-/* animated dot grid behind the hero (see hero-bg.js); fades out toward the bottom */
-.hero-bg {
-  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-}
-.hero > .wrap { position: relative; z-index: 1; }
+.hero { padding: 88px 0 56px; }
 .hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; margin: 26px 0 16px; }
 .lead { font-size: 19px; line-height: 1.55; color: var(--muted); max-width: 34em; margin: 0 0 32px; }
 
@@ -150,3 +143,6 @@ a.card:active { transform: none; box-shadow: var(--press); }
   html { scroll-behavior: auto; }
   * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- animated dot grid (dot-grid.js): fixed behind the whole page ---------- */
+#dot-grid { position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none; }
