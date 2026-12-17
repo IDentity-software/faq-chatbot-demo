@@ -65,8 +65,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--leaf); outline-
 }
 .badge .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 3px rgba(201,160,60,.25); }
 .pitch h1 {
-  font-family: ui-serif, Georgia, "Times New Roman", serif;
-  font-weight: 600; font-size: clamp(32px, 4vw, 46px); line-height: 1.1;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700; font-size: clamp(32px, 4vw, 46px); line-height: 1.1;
   margin: 24px 0 14px; color: var(--forest);
 }
 .pitch h1 em { font-style: normal; color: var(--clay); }
