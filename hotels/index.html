@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FAQ chatbot demo for hotels · Ikaze Garden Guesthouse (fictional)</title>
+<meta name="description" content="A live demo of a website and WhatsApp FAQ chatbot for hotels and guesthouses, answering guests' questions about rooms, rates, check-in, breakfast and airport pickups from the property's own FAQ.">
+<meta property="og:title" content="FAQ chatbot demo for hotels and guesthouses">
+<meta property="og:description" content="Try a chatbot that answers guests' questions from a hotel's own FAQ, any time of day.">
+<meta name="theme-color" content="#f1ebdd">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2396701f'/%3E%3Cpath d='M12 48V30l20-14 20 14v18H38V36H26v12z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+  <section class="pitch" aria-label="About this demo">
+    <div class="topbar">
+      <a class="back" href="/" aria-label="Back to all demos">← All demos</a>
+      <span class="badge"><span class="dot"></span>Live demo for hotels</span>
+    </div>
+    <h1>Answer every guest's question, <em>before they even book.</em></h1>
+    <p class="lead">This chatbot answers from a hotel's or guesthouse's own FAQ, on its website or WhatsApp. Try it as a traveller asking a sample Kigali guesthouse about rooms, rates, check-in and airport pickups.</p>
+    <ul class="features">
+      <li><span class="ic" aria-hidden="true">📖</span><span><strong>Answers only from your FAQ</strong>Rates, times, breakfast, policies, directions: your words, your rules. No made-up answers.</span></li>
+      <li><span class="ic" aria-hidden="true">🛎️</span><span><strong>Turns questions into bookings</strong>Travellers get a clear answer and a next step at any hour, across time zones, instead of waiting for an email.</span></li>
+      <li><span class="ic" aria-hidden="true">🤝</span><span><strong>Hands off when it isn't sure</strong>Special requests and unclear questions go to reception on WhatsApp instead of a wrong guess.</span></li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn btn-sun" href="/#contact">Get one for your hotel</a>
+      <a class="btn btn-ghost" href="#" id="try-btn">Try a question →</a>
+    </div>
+    <p class="byline desktop">Demo built by <a href="/#contact">Ashgan Mustafa</a>, full-stack developer in Kigali. Ikaze Garden Guesthouse is a fictional property; rooms, rates and times are samples.</p>
+  </section>
+
+  <section class="chat" aria-label="Chat with Ikaze Garden Guesthouse (demo)">
+    <header class="chat-head">
+      <div class="avatar" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 64 64"><path d="M12 48V30l20-14 20 14v18H38V36H26v12z" fill="#96701f"/></svg>
+      </div>
+      <div>
+        <h2>Ikaze Garden Guesthouse</h2>
+        <div class="status"><i></i>Assistant · replies instantly</div>
+      </div>
+      <span class="demo-tag">Demo</span>
+    </header>
+    <div class="notice">Fictional guesthouse for demonstration. Rooms, rates and times are samples.</div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <form class="compose" id="form" autocomplete="off">
+      <input id="input" type="text" maxlength="300" placeholder="Ask about rooms, check-in, breakfast…" aria-label="Your question">
+      <button id="send" type="submit" aria-label="Send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="mobile-cta">
+      <span>Demo by <a href="/#contact">Ashgan Mustafa</a></span>
+      <a href="/#contact">Get one for your hotel →</a>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

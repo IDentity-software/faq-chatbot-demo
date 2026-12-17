@@ -3,7 +3,7 @@
 One backend serves every demo. "bot" picks which FAQ answers; it is optional and
 defaults to "safari", so existing callers keep working unchanged.
 
-GET /api/chat[?bot=clinic|ngo] returns the company info and starter questions.
+GET /api/chat[?bot=clinic|ngo|hotels] returns the company info and starter questions.
 """
 
 import json
@@ -17,13 +17,14 @@ from urllib.parse import parse_qs, urlparse  # noqa: E402
 
 import _clinic_data  # noqa: E402
 import _faq_data  # noqa: E402
+import _hotels_data  # noqa: E402
 import _ngo_data  # noqa: E402
 from _engine import FaqBot  # noqa: E402
 
 DEFAULT_BOT = "safari"
 # Add a new category by adding a data module with FAQ, SMALL_TALK, COMPANY and
 # STARTER_QUESTIONS (and optionally SYNONYMS / MESSAGES), then registering it here.
-DATASETS = {"safari": _faq_data, "clinic": _clinic_data, "ngo": _ngo_data}
+DATASETS = {"safari": _faq_data, "clinic": _clinic_data, "ngo": _ngo_data, "hotels": _hotels_data}
 BOTS = {
     name: FaqBot(
         mod.FAQ,

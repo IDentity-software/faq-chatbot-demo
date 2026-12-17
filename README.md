@@ -16,8 +16,8 @@ are samples, not real offers.
   instead of guessing.
 - `api/_faq_data.py` is the FAQ. For a real client, replace this file
   with their own questions and answers.
-- `safari/`, `clinic/` and `ngo/` are the demo chat pages (each: `index.html`, `styles.css`, `script.js`; no build step, no framework). The root `index.html` is the landing page that links to them.
-- One backend serves all demos. `api/_faq_data.py` (safari), `api/_clinic_data.py` and `api/_ngo_data.py` hold each FAQ; a page picks its FAQ by sending `"bot": "clinic"` (or `"ngo"`) to `/api/chat`, and `safari` is the default. To add a category, add a data module and register it in `DATASETS` in `api/chat.py`.
+- `safari/`, `clinic/`, `ngo/` and `hotels/` are the demo chat pages (each: `index.html`, `styles.css`, `script.js`; no build step, no framework). The root `index.html` is the landing page that links to them.
+- One backend serves all demos. `api/_faq_data.py` (safari), `api/_clinic_data.py`, `api/_ngo_data.py` and `api/_hotels_data.py` hold each FAQ; a page picks its FAQ by sending `"bot": "clinic"` (`"ngo"`, `"hotels"`) to `/api/chat`, and `safari` is the default. To add a category, add a data module and register it in `DATASETS` in `api/chat.py`.
 - `apps-script/` holds the contact-form backend (Google Sheet); see `apps-script/README.md`.
 
 ## Run locally
