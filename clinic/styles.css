@@ -125,11 +125,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--leaf); outline-
   padding: 9px 16px; text-align: center;
 }
 
-.emergency {
-  font-size: 12.5px; line-height: 1.4; color: #8a2f1f; background: #f3e1de; font-weight: 600;
-  box-shadow: inset 0 3px 7px rgba(150,80,70,.15), inset 0 -3px 6px rgba(255,255,255,.7);
-  padding: 8px 16px; text-align: center;
-}
 
 /* conversation area: pressed into the panel */
 .log { flex: 1; overflow-y: auto; padding: 18px 16px 10px; margin: 12px 12px 4px; border-radius: 20px;
