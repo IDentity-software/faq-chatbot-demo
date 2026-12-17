@@ -1,5 +1,5 @@
-// Landing page background: a grid of tiny slate-grey dots on a fixed, full-viewport canvas behind the whole page.
-// Idle: a slow, gentle wave. Cursor: nearby dots grow and brighten, then ease back.
+// Landing page background: a grid of tiny slate-grey plus signs on a fixed, full-viewport canvas behind the whole page.
+// Idle: a slow, gentle wave. Cursor: nearby plus signs grow and brighten, then ease back.
 // Click/tap: a soft ripple spreads out. Plain JS, no library.
 (() => {
   const canvas = document.getElementById("dot-grid");
@@ -17,8 +17,11 @@
   const DOT = "58, 68, 85"; // the landing page's slate (#3a4455)
 
   // Tunables
-  const BASE_R = 1.15;        // resting dot radius (px)
-  const GROW_R = 3.4;         // extra radius at full influence
+  const BASE_ARM = 2.1;       // resting half-length of a plus arm (px)
+  const WAVE_ARM = 0.5;       // extra arm length at a wave crest
+  const GROW_ARM = 3.4;       // extra arm length at full influence
+  const BASE_W = 1;           // resting line width (px): thin and clean
+  const GROW_W = 0.6;         // extra line width at full influence
   const BASE_A = 0.16;        // resting opacity
   const WAVE_A = 0.1;         // extra opacity at a wave crest
   const GLOW_A = 0.5;         // extra opacity at full influence
@@ -111,19 +114,15 @@
         levels[idx] = lvl;
         if (lvl > 0.004) moving = true;
 
-        const r = BASE_R + wave * 0.35 + lvl * GROW_R;
+        const arm = BASE_ARM + wave * WAVE_ARM + lvl * GROW_ARM;
         const a = Math.min(0.85, BASE_A + wave * WAVE_A + lvl * GLOW_A);
 
-        if (lvl > 0.12) { // a soft halo behind brighter dots
-          ctx.fillStyle = `rgba(${DOT}, ${(lvl * 0.16).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(x, y, r + 4 + lvl * 4, 0, 6.2832);
-          ctx.fill();
-        }
-        ctx.fillStyle = `rgba(${DOT}, ${a.toFixed(3)})`;
+        ctx.strokeStyle = `rgba(${DOT}, ${a.toFixed(3)})`;
+        ctx.lineWidth = BASE_W + lvl * GROW_W;
         ctx.beginPath();
-        ctx.arc(x, y, r, 0, 6.2832);
-        ctx.fill();
+        ctx.moveTo(x - arm, y); ctx.lineTo(x + arm, y);
+        ctx.moveTo(x, y - arm); ctx.lineTo(x, y + arm);
+        ctx.stroke();
       }
     }
     return moving;
