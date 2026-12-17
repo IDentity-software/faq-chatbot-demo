@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FAQ chatbot demo for NGOs · Isoko Community Trust (fictional)</title>
+<meta name="description" content="A live demo of a website and WhatsApp FAQ chatbot for NGOs and non-profits, answering supporters' questions about donating, volunteering, sponsorship and partnerships from the organisation's own FAQ.">
+<meta property="og:title" content="FAQ chatbot demo for NGOs">
+<meta property="og:description" content="Try a chatbot that answers donors' and volunteers' questions from an NGO's own FAQ, any time of day.">
+<meta name="theme-color" content="#efe5dc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c4553a'/%3E%3Cpath d='M32 50C14 38 12 26 18 20c5-5 11-3 14 2 3-5 9-7 14-2 6 6 4 18-14 30z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+  <section class="pitch" aria-label="About this demo">
+    <div class="topbar">
+      <a class="back" href="/" aria-label="Back to all demos">← All demos</a>
+      <span class="badge"><span class="dot"></span>Live demo for NGOs</span>
+    </div>
+    <h1>Answer every supporter's question, <em>so your team can focus on the work.</em></h1>
+    <p class="lead">This chatbot answers from an NGO's own FAQ, on its website or WhatsApp. Try it as a donor or volunteer asking a sample Kigali non-profit about giving, sponsorship and volunteering.</p>
+    <ul class="features">
+      <li><span class="ic" aria-hidden="true">📖</span><span><strong>Answers only from your FAQ</strong>Donation methods, programmes, finances, volunteering: your words, your policies. No made-up answers.</span></li>
+      <li><span class="ic" aria-hidden="true">💛</span><span><strong>Turns questions into support</strong>Donors, volunteers and partners get a clear next step at any hour, instead of waiting for an inbox reply.</span></li>
+      <li><span class="ic" aria-hidden="true">🤝</span><span><strong>Hands off when it isn't sure</strong>Sensitive or unclear questions go to your team on WhatsApp instead of a wrong guess.</span></li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn btn-sun" href="/#contact">Get one for your NGO</a>
+      <a class="btn btn-ghost" href="#" id="try-btn">Try a question →</a>
+    </div>
+    <p class="byline desktop">Demo built by <a href="/#contact">Ashgan Mustafa</a>, full-stack developer in Kigali. Isoko Community Trust is a fictional organisation; programmes, figures and contact details are samples.</p>
+  </section>
+
+  <section class="chat" aria-label="Chat with Isoko Community Trust (demo)">
+    <header class="chat-head">
+      <div class="avatar" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 64 64"><path d="M32 50C14 38 12 26 18 20c5-5 11-3 14 2 3-5 9-7 14-2 6 6 4 18-14 30z" fill="#c4553a"/></svg>
+      </div>
+      <div>
+        <h2>Isoko Community Trust</h2>
+        <div class="status"><i></i>Assistant · replies instantly</div>
+      </div>
+      <span class="demo-tag">Demo</span>
+    </header>
+    <div class="notice">Fictional NGO for demonstration. Programmes, figures and contact details are samples.</div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <form class="compose" id="form" autocomplete="off">
+      <input id="input" type="text" maxlength="300" placeholder="Ask about donating, volunteering, sponsorship…" aria-label="Your question">
+      <button id="send" type="submit" aria-label="Send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="mobile-cta">
+      <span>Demo by <a href="/#contact">Ashgan Mustafa</a></span>
+      <a href="/#contact">Get one for your NGO →</a>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

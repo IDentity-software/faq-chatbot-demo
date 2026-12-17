@@ -45,7 +45,7 @@ class ClinicBotTests(unittest.TestCase):
         self.assertIn("emergency number", BOT.answer("this is an emergency")["answer"])
 
     def test_api_routes_bots_and_defaults_to_safari(self):
-        self.assertEqual(set(chat.BOTS), {"safari", "clinic"})
+        self.assertTrue({"safari", "clinic"} <= set(chat.BOTS))
         self.assertEqual(chat.BOTS["safari"].answer("how much is a gorilla permit")["id"], "gorilla_permit")
         self.assertEqual(chat.BOTS["clinic"].answer("what time do you open")["id"], "opening_hours")
         self.assertEqual(chat.DEFAULT_BOT, "safari")
