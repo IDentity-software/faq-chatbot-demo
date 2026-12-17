@@ -91,18 +91,35 @@ def _stem(word: str) -> str:
     return word
 
 
-def normalise(word: str) -> str:
-    word = SYNONYMS.get(word, word)
-    return SYNONYMS.get(_stem(word), _stem(word))
+def normalise(word: str, synonyms: dict[str, str] | None = None) -> str:
+    syn = SYNONYMS if synonyms is None else synonyms
+    word = syn.get(word, word)
+    return syn.get(_stem(word), _stem(word))
 
 
-def tokenize(text: str) -> list[str]:
+def tokenize(text: str, synonyms: dict[str, str] | None = None) -> list[str]:
     words = TOKEN_RE.findall(_strip_accents(text.lower().replace("4x4", "fourbyfour")))
-    return [normalise(w) for w in words if w not in STOPWORDS and len(w) > 1]
+    return [normalise(w, synonyms) for w in words if w not in STOPWORDS and len(w) > 1]
+
+
+# Wording used when a bot doesn't supply its own (this is the safari demo's wording).
+DEFAULT_MESSAGES = {
+    "empty_answer": "Type a question about your Rwanda trip and I'll do my best to help.",
+    "fallback_answer": (
+        "I'm not sure I have the right answer to that, and I'd rather not guess. "
+        "I can pass your question to our team, or you can pick one of these topics."
+    ),
+    "fallback_suggestions": ["How do I book a tour?", "Can I talk to a person?"],
+}
 
 
 class FaqBot:
-    def __init__(self, faq: list[dict], small_talk: dict | None = None):
+    def __init__(self, faq: list[dict], small_talk: dict | None = None, *,
+                 synonyms: dict[str, str] | None = None, messages: dict | None = None):
+        # synonyms / messages let another business reuse the engine with its own
+        # vocabulary and wording; both default to the safari demo's.
+        self.synonyms = SYNONYMS if synonyms is None else synonyms
+        self.messages = {**DEFAULT_MESSAGES, **(messages or {})}
         self.faq = faq
         self.by_id = {e["id"]: e for e in faq}
         self.small_talk = small_talk or {}
@@ -111,7 +128,7 @@ class FaqBot:
             text = " ".join(entry["questions"]) + " " + " ".join(entry.get("keywords", [])) + " " + entry["topic"]
             # Keywords and topic count twice: they are the strongest signal.
             text += " " + " ".join(entry.get("keywords", [])) + " " + entry["topic"]
-            docs.append(Counter(tokenize(text)))
+            docs.append(Counter(tokenize(text, self.synonyms)))
         n = len(docs)
         df = Counter(term for doc in docs for term in doc)
         self.idf = {t: math.log((1 + n) / (1 + c)) + 1.0 for t, c in df.items()}
@@ -149,7 +166,7 @@ class FaqBot:
         return None
 
     def rank(self, text: str) -> tuple[list[tuple[float, dict]], dict[str, str]]:
-        tokens, changes = self._correct(tokenize(text))
+        tokens, changes = self._correct(tokenize(text, self.synonyms))
         if not tokens:
             return [], changes
         q = self._weigh(Counter(tokens))
@@ -168,7 +185,7 @@ class FaqBot:
     def answer(self, text: str) -> dict:
         text = (text or "").strip()[:500]
         if not text:
-            return {"type": "empty", "answer": "Type a question about your Rwanda trip and I'll do my best to help.",
+            return {"type": "empty", "answer": self.messages["empty_answer"],
                     "suggestions": [], "confidence": 0.0}
 
         chat = self._small_talk(text)
@@ -180,12 +197,9 @@ class FaqBot:
             close = [e for s, e in ranked[:3] if s >= SUGGEST_THRESHOLD]
             return {
                 "type": "fallback",
-                "answer": (
-                    "I'm not sure I have the right answer to that, and I'd rather not guess. "
-                    "I can pass your question to our team, or you can pick one of these topics."
-                ),
+                "answer": self.messages["fallback_answer"],
                 "confidence": round(ranked[0][0], 3) if ranked else 0.0,
-                "suggestions": [e["questions"][0] for e in close] or ["How do I book a tour?", "Can I talk to a person?"],
+                "suggestions": [e["questions"][0] for e in close] or list(self.messages["fallback_suggestions"]),
                 "handoff": True,
                 "corrected": changes,
             }
