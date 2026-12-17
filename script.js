@@ -1,6 +1,7 @@
 // ---------- contact form ----------
 (() => {
-  // Paste your Google Apps Script web app URL here (see apps-script/README.md).
+  // The one setting to fill in: paste your deployed Apps Script web app URL between the quotes
+  // (it ends in /exec; see apps-script/README.md). Until then the form shows the error message.
   const APPS_SCRIPT_URL = "[YOUR APPS SCRIPT URL]";
   const EMAIL = "ashganwiki@gmail.com";
 
@@ -21,6 +22,7 @@
       email: f.email.value.trim(),
       organisation: f.organisation.value.trim(),
       message: f.message.value.trim(),
+      page: location.origin + location.pathname, // saved in the "Page" column
       website: f.website.value, // honeypot
     };
     if (!data.name || !data.message || !/^\S+@\S+\.\S+$/.test(data.email)) {
