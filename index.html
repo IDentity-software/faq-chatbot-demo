@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ashgan Mustafa · Software Engineer in Kigali, Rwanda</title>
+<meta name="description" content="Ashgan Mustafa, Software Engineer based in Kigali, Rwanda, with 9+ years of experience. I help companies use AI and integrations.">
+<meta property="og:title" content="Ashgan Mustafa · Software Engineer">
+<meta property="og:description" content="Software Engineer based in Kigali, Rwanda. I help companies use AI and integrations. Try the live chatbot demos.">
+<meta name="theme-color" content="#e4e8ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233a4455'/%3E%3Cpath d='M8 46 L24 26 L33 37 L41 28 L56 46 Z' fill='%23e4e8ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span>Kigali, Rwanda</span>
+    <h1>Ashgan Mustafa, <em>Software Engineer</em></h1>
+    <p class="lead">Based in Kigali, Rwanda, with 9+ years of experience. I help companies use AI and integrations.</p>
+    <div class="cta-row">
+      <a class="btn btn-sun" href="#demos">See the demos</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="demos" aria-labelledby="demos-title">
+  <div class="wrap">
+    <h2 id="demos-title">Demos for businesses</h2>
+    <p class="section-sub">Live FAQ chatbots for different kinds of organisations. Open one and ask it a question.</p>
+    <div class="cards">
+      <a class="card cat-safari" href="/safari/">
+        <span class="card-ic" aria-hidden="true">🦒</span>
+        <span class="card-title">Safari Companies</span>
+        <span class="card-text">A FAQ chatbot for tour operators: permits, packing, pickups and booking.</span>
+        <span class="card-tag live">Live demo →</span>
+      </a>
+      <div class="card soon cat-clinic" aria-disabled="true">
+        <span class="card-ic" aria-hidden="true">🏥</span>
+        <span class="card-title">Clinics</span>
+        <span class="card-text">A FAQ chatbot for clinics and health centres.</span>
+        <span class="card-tag">Coming soon</span>
+      </div>
+      <div class="card soon cat-ngo" aria-disabled="true">
+        <span class="card-ic" aria-hidden="true">🤝</span>
+        <span class="card-title">NGOs</span>
+        <span class="card-text">A FAQ chatbot for NGOs and non-profits.</span>
+        <span class="card-tag">Coming soon</span>
+      </div>
+      <div class="card soon cat-hotel" aria-disabled="true">
+        <span class="card-ic" aria-hidden="true">🏨</span>
+        <span class="card-title">Hotels &amp; Guesthouses</span>
+        <span class="card-text">A FAQ chatbot for hotels and guesthouses: rooms, check-in and local tips.</span>
+        <span class="card-tag">Coming soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-copy">
+      <h2 id="contact-title">Contact</h2>
+      <p class="section-sub">Want a chatbot or an AI integration for your company? Send a message and I'll reply by email.</p>
+      <ul class="about-links">
+        <li><span>Email</span><a href="mailto:ashganwiki@gmail.com">ashganwiki@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/ashgan-mustafa/" target="_blank" rel="noopener">linkedin.com/in/ashgan-mustafa</a></li>
+      </ul>
+    </div>
+
+    <form class="contact" id="contact-form" novalidate>
+      <h3>Send a message</h3>
+      <p class="contact-sub">A few details and I'll get back to you by email.</p>
+      <label>Name
+        <input type="text" name="name" autocomplete="name" maxlength="120" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" autocomplete="email" maxlength="160" required>
+      </label>
+      <label>Organisation
+        <input type="text" name="organisation" autocomplete="organization" maxlength="160">
+      </label>
+      <label>Message
+        <textarea name="message" rows="4" maxlength="2000" required></textarea>
+      </label>
+      <!-- Honeypot: hidden from people, bots tend to fill it in -->
+      <div class="hp" aria-hidden="true">
+        <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <button type="submit" class="btn btn-sun contact-send" id="contact-send">Send message</button>
+      <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script src="/script.js"></script>
+</body>
+</html>
