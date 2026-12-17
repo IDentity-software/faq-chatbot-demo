@@ -2,7 +2,7 @@
 (() => {
   // The one setting to fill in: paste your deployed Apps Script web app URL between the quotes
   // (it ends in /exec; see apps-script/README.md). Until then the form shows the error message.
-  const APPS_SCRIPT_URL = "[YOUR APPS SCRIPT URL]";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_AOBa3fVFzcR3tk08tBIGGz4e-R3IPfbRtqzgTI4FJ5MQfaGgOxc0GZ2jLKV5CaY2/exec";
   const EMAIL = "ashganwiki@gmail.com";
 
   const form = document.getElementById("contact-form");
