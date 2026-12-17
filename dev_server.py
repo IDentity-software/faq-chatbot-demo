@@ -28,6 +28,12 @@ class DevHandler(SimpleHTTPRequestHandler):
             return ChatHandler.do_POST(self)
         self.send_error(404)
 
+    def end_headers(self):
+        # Local dev only: always revalidate static files so an edited page is never served from a stale browser cache.
+        if not self._is_api():
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
     _send = ChatHandler._send
 
 

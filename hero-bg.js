@@ -7,6 +7,13 @@
   if (!hero || !canvas || !canvas.getContext) return;
   const ctx = canvas.getContext("2d");
 
+  // Layout safety net: the canvas must never take part in page layout, whatever the stylesheet says
+  // (an old cached styles.css would otherwise let the canvas grow the hero and resize forever).
+  canvas.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;";
+  if (getComputedStyle(hero).position === "static") hero.style.position = "relative";
+  const content = hero.querySelector(".wrap");
+  if (content) { content.style.position = "relative"; content.style.zIndex = "1"; }
+
   const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const GREEN = "95, 125, 87"; // the safari sage green (#5f7d57)
 
